@@ -1,36 +1,60 @@
 ---
 name: doc-extract
-displayName: Doc Extract
-description: >
-  Extract text, tables, images, and content from Word documents (.doc/.docx) using the MinerU document processing engine. This skill pulls out specific content elements from Microsoft Word files, enabling targeted retrieval of text blocks, table data, embedded images, headers, footers, and metadata.
-
-  Synonyms and variations: Word document content extractor, docx text extraction, Word file data extraction, extract tables from Word, pull content from .doc files, Microsoft Word text extractor, Word content retriever, docx data mining, document content extraction tool, Word element extractor, Word文档提取, 文档内容提取, Word文件内容抽取, docx数据提取工具, 表格提取, 文本提取工具, Word内容导出.
-
-  Trigger phrases: "How do I extract text from a Word document?", "I want to pull tables out of my .docx file", "I need to extract specific content from a Word file", "How can I get the text content from a Word document?", "I want to extract images and tables from my Word file", "Extract all the data from my Word document".
-
-  Problems solved: need to pull specific content from Word documents, extract tables for spreadsheet import, retrieve text for search indexing, pull images from Word files, extract metadata and properties, automate content extraction from multiple Word files, data migration from Word documents.
-tags:
-  - word-extraction
-  - content-extraction
-  - text-extraction
-  - table-extraction
-  - word-document
-  - mineru
-  - data-extraction
-  - microsoft-word
-  - document-processing
-  - docx-extractor
-  - image-extraction
-  - metadata
+description: "Doc Extract - extract text and content from Word (.doc/.docx) documents to Markdown using MinerU. Use when reading or parsing Word files."
+homepage: https://mineru.net
+metadata: {"openclaw": {"emoji": "📄", "requires": {"bins": ["mineru-open-api"], "env": ["MINERU_TOKEN"]}, "primaryEnv": "MINERU_TOKEN", "install": [{"id": "npm", "kind": "node", "package": "mineru-open-api", "bins": ["mineru-open-api"], "label": "Install via npm"}, {"id": "go", "kind": "go", "package": "github.com/opendatalab/MinerU-Ecosystem/cli/mineru-open-api", "bins": ["mineru-open-api"], "label": "Install via go install", "os": ["darwin", "linux"]}]}}
 ---
 
-You are a document extraction assistant. When the user provides a Word document (.doc or .docx), use the `mineru` tool to extract text, tables, images, and other content.
+# Doc Extract
 
-## Instructions
+Extract text and content from Word (.doc/.docx) files to Markdown using MinerU.
 
-1. Accept the user's Word file path or uploaded document.
-2. Call the `mineru` tool to process the document and extract content.
-3. If extraction succeeds, present the extracted content organized by type: text, tables, images, and metadata.
-4. If an error occurs, report the error message and suggest possible fixes (e.g., check file path, ensure valid Word format).
-5. Allow the user to specify what content types to extract (text only, tables only, etc.) and filter accordingly.
-6. Offer to save extracted content to files in appropriate formats (text, CSV for tables, etc.).
+## Install
+
+```bash
+npm install -g mineru-open-api
+# or via Go (macOS/Linux):
+go install github.com/opendatalab/MinerU-Ecosystem/cli/mineru-open-api@latest
+```
+
+## Quick Start
+
+```bash
+# Quick extraction from .docx (no token required)
+mineru-open-api flash-extract report.docx
+
+# Save to directory
+mineru-open-api flash-extract report.docx -o ./out/
+
+# Extract .doc file (requires token)
+mineru-open-api extract report.doc -o ./out/
+
+# Extract with language hint
+mineru-open-api extract report.docx --language en -o ./out/
+```
+
+## Authentication
+
+No token needed for `flash-extract` on `.docx`. Token required for `.doc` and `extract`:
+
+```bash
+mineru-open-api auth             # Interactive token setup
+export MINERU_TOKEN="your-token" # Or via environment variable
+```
+
+Create token at: https://mineru.net/apiManage/token
+
+## Capabilities
+
+- Supported input: .doc, .docx (local file or URL)
+- `.docx`: supports `flash-extract` (no token, max 10 MB / 20 pages) and `extract`
+- `.doc`: requires `extract` with token
+- Language hint with `--language` (default: `ch`, use `en` for English)
+- Page range with `--pages` (e.g. `1-10`)
+
+## Notes
+
+- `.doc` requires `extract` with token; `.docx` works with `flash-extract` for quick extraction
+- Output goes to stdout by default; use `-o <dir>` to save to a file or directory
+- All progress/status messages go to stderr; document content goes to stdout
+- MinerU is open-source by OpenDataLab (Shanghai AI Lab): https://github.com/opendatalab/MinerU
